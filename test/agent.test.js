@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,search,get,plan} from '../agent/catalog.js';
+import {start,step} from '../src/gameplay/collect-extract.js';
+import {Client} from '@modelcontextprotocol/sdk/client/index.js';
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
+test('unique IDs, source, license and explicit evidence status',()=>{const all=[...catalog.components,...catalog.styles,...catalog.frameworks];assert.equal(new Set(all.map(x=>x.id)).size,all.length);for(const c of catalog.components){assert.ok(c.source&&c.license&&c.version&&c.state);}});
+test('runtime isolation and capability gaps',()=>{const p=plan();assert.equal(p.status,'incomplete');assert.ok(p.selected.some(x=>x.id==='sky.hillaire'));assert.ok(!p.selected.some(x=>x.runtime==='gfc-webgl2'));assert.ok(p.missing.some(x=>x.capability==='terrain'));const g=plan({runtime:'gfc-webgl2'});assert.deepEqual(g.selected.filter(x=>x.kind==='bundle').map(x=>x.id),['environment.gfc']);assert.ok(!g.selected.some(x=>x.runtime==='three-webgpu-renderer'));assert.ok(plan({genre:'duel'}).missing.some(x=>x.capability==='gameplay'));assert.throws(()=>plan({style:'unknown'}));});
+test('pure rules: cannot win before target; collect once and win at exit',()=>{let s=start();s=step(s,'east');assert.equal(s.collected,1);s=step(s,'west');s=step(s,'east');assert.equal(s.collected,1);for(const a of ['south','east','south'])s=step(s,a);assert.equal(s.phase,'won');assert.equal(s.collected,3);assert.equal(step(s,'north'),s);});
+test('real MCP stdio handshake and four calls',async()=>{const c=new Client({name:'ovk-test',version:'1.0.0'});try{await c.connect(new StdioClientTransport({command:process.execPath,args:['agent/mcp.mjs'],stderr:'pipe'}));const l=await c.listTools();assert.equal(l.tools.length,4);for(const [name,args] of [['list_choices',{}],['search_components',{capability:'sky'}],['get_component',{id:'sky.preetham'}],['recommend_game_plan',{genre:'adventure'}]]){const r=await c.callTool({name,arguments:args});assert.ok(!r.isError);assert.ok(JSON.parse(r.content[0].text));}}finally{await c.close();}});

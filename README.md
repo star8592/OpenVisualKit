@@ -29,3 +29,16 @@ Chrome headless, forced WebGL2 backend using SwiftShader, 1440×900: both initia
 | ![Analytic sky](evidence/preetham.png) | ![Physical sky](evidence/hillaire.png) |
 
 Reproduce after build: npm run test:browser (requires Chrome at /usr/bin/google-chrome). See evidence/browser-smoke.json.
+
+## AI-native capability supply (v0.2)
+
+The library is also a machine-facing game supply system. Coding agents can discover style recipes, gameplay frameworks and compatible components through a local MCP stdio server, CLI or JSON catalog.
+
+```sh
+npm ci
+npm run agent -- list
+npm run agent -- plan '{"genre":"adventure","style":"style.cinematic-coast","runtime":"gfc-webgl2"}'
+npm run mcp
+```
+
+See [AGENTS.md](AGENTS.md) and [AI supply architecture](docs/AI-SUPPLY.md). This first agent interface is read-only and returns incomplete plans with explicit missing capabilities; it is not a complete game generator. GFC is a separately versioned external provider and is not bundled. Both original style entries are drafts; one gameplay rules core is implemented, arena duel is design only.
