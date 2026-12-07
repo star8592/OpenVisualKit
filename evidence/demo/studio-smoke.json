@@ -1,0 +1,32 @@
+[
+  {
+    "ready": true,
+    "backend": "WebGL2 software smoke-test",
+    "values": {
+      "sunElevation": 30,
+      "warmth": 45,
+      "haze": 22,
+      "waterHue": 93,
+      "waveAmplitude": 42,
+      "terrainHeight": 63,
+      "terrainRuggedness": 24,
+      "vegetationDensity": 88,
+      "treeScale": 112,
+      "playerSpeed": 7,
+      "crystalCount": 8,
+      "characterScale": 138,
+      "cloudDensity": 42,
+      "lightingIntensity": 95,
+      "materialRoughness": 66,
+      "crystalGlow": 58,
+      "cameraFollow": 40
+    },
+    "playerMoved": {
+      "before": 8,
+      "after": 3.5893000000156423
+    },
+    "collected": 1,
+    "errors": [],
+    "video": "evidence/demo/video/choose-tune-play.webm"
+  }
+]

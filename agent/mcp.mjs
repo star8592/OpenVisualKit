@@ -1,0 +1,14 @@
+import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
+import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
+import {z} from 'zod';
+import {catalog,search,get,plan} from './catalog.js';
+import {COMPONENT_INTERFACES,interfaceFor,interpretAdjustment} from '../src/adjustment-contract.js';
+const server=new McpServer({name:'open-visual-kit',version:'0.2.0'});
+const result=v=>({content:[{type:'text',text:JSON.stringify(v,null,2)}]});
+server.registerTool('list_choices',{description:'List game frameworks and artistic style recipes; statuses distinguish design from runnable capabilities.',inputSchema:{}},async()=>result({styles:catalog.styles,frameworks:catalog.frameworks}));
+server.registerTool('search_components',{description:'Search machine-readable capabilities by query, capability, kind, or runtime. Includes source, license and evidence.',inputSchema:{query:z.string().optional(),capability:z.string().optional(),kind:z.string().optional(),runtime:z.string().optional()}},async args=>result(search(args)));
+server.registerTool('get_component',{description:'Read a component, style or framework by stable ID.',inputSchema:{id:z.string()}},async({id})=>result(get(id)));
+server.registerTool('get_adjustment_interface',{description:'Read the standardized, bounded, natural-language-adjustable parameters for a component.',inputSchema:{componentId:z.string()}},async({componentId})=>result(interfaceFor(componentId)??{error:'Unknown component'}));
+server.registerTool('interpret_adjustment',{description:'Translate a natural-language game tweak into typed RFC 6902 JSON Patch operations. Proposes changes only; never applies them without preview and approval.',inputSchema:{intent:z.string().min(1).max(2000),currentValues:z.record(z.string(),z.number()).optional()}},async({intent,currentValues={}})=>result(interpretAdjustment(intent,currentValues)));
+server.registerTool('recommend_game_plan',{description:'Return compatible capability choices, missing requirements and limitations. Does not create or run a game.',inputSchema:{genre:z.string().optional(),style:z.string().optional(),runtime:z.enum(['three-webgpu-renderer','gfc-webgl2']).optional()}},async args=>{try{return result(plan(args));}catch(e){return {...result({error:e.message}),isError:true};}});
+await server.connect(new StdioServerTransport());

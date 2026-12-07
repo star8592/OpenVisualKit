@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "runtime": "gfc-webgl2",
+  "genre": "adventure",
+  "style": {
+    "id": "style.cinematic-coast",
+    "name": "Cinematic coast / 电影感海岸",
+    "tags": [
+      "natural",
+      "cinematic",
+      "outdoor"
+    ],
+    "state": "recipe-draft",
+    "palette": [
+      "#355d6d",
+      "#789b9a",
+      "#e3cba0",
+      "#e6e9df"
+    ],
+    "intent": "Warm low-angle sun, atmospheric depth, restrained natural materials",
+    "requirements": [
+      "sky",
+      "terrain",
+      "water",
+      "clouds",
+      "lighting",
+      "materials"
+    ],
+    "preferences": {
+      "sky": [
+        "sky.hillaire",
+        "sky.preetham"
+      ],
+      "environment": [
+        "environment.gfc"
+      ]
+    },
+    "constraints": [
+      "Coherent sun direction and color temperature",
+      "Avoid mixing incompatible renderer runtimes"
+    ]
+  },
+  "framework": {
+    "id": "framework.explore-collect-extract",
+    "genre": "adventure",
+    "name": "Explore, collect, extract / 探索收集撤离",
+    "state": "prototype",
+    "coreLoop": [
+      "explore",
+      "collect",
+      "extract"
+    ],
+    "rules": "gameplay.collect-extract",
+    "required": [
+      "input",
+      "player",
+      "objective",
+      "feedback"
+    ],
+    "optional": [
+      "combat",
+      "progression",
+      "inventory"
+    ]
+  },
+  "selected": [
+    {
+      "id": "environment.gfc",
+      "kind": "bundle",
+      "capability": "environment",
+      "provides": [
+        "sky",
+        "terrain",
+        "water",
+        "clouds"
+      ],
+      "tags": [
+        "natural",
+        "outdoor",
+        "cinematic"
+      ],
+      "state": "external-verified",
+      "runtime": "gfc-webgl2",
+      "verifiedBackends": [
+        "webgl2"
+      ],
+      "entry": "src/index.js#createEnvironment",
+      "options": {
+        "terrain": "finite",
+        "water": "volumetric",
+        "clouds": "legacy",
+        "sky": "clear",
+        "seed": 1337
+      },
+      "license": "MIT",
+      "source": "https://github.com/star8592/gamefoundry-components",
+      "version": "82456d8286cd4343f08f5f9261161a0b072517d6",
+      "evidence": "https://github.com/star8592/gamefoundry-components/blob/82456d8286cd4343f08f5f9261161a0b072517d6/evidence/browser-review.json",
+      "note": "Upstream browser evidence only. Separate runtime and Three.js version. Not yet integrated into OpenVisualKit."
+    },
+    {
+      "id": "gameplay.collect-extract",
+      "kind": "gameplay",
+      "capability": "adventure",
+      "tags": [
+        "exploration",
+        "collection",
+        "adventure"
+      ],
+      "state": "prototype",
+      "runtime": "pure-js",
+      "verifiedBackends": [],
+      "entry": "src/gameplay/collect-extract.js",
+      "license": "MIT",
+      "source": "original OpenVisualKit prototype",
+      "version": "1.0.0",
+      "note": "Deterministic rules core, not a complete game or an extracted commercial-game implementation."
+    }
+  ],
+  "missing": [
+    {
+      "capability": "lighting",
+      "reason": "No compatible implementation"
+    },
+    {
+      "capability": "materials",
+      "reason": "No compatible implementation"
+    },
+    {
+      "capability": "input",
+      "reason": "No verified integration in this framework"
+    },
+    {
+      "capability": "player",
+      "reason": "No verified integration in this framework"
+    },
+    {
+      "capability": "objective",
+      "reason": "No verified integration in this framework"
+    },
+    {
+      "capability": "feedback",
+      "reason": "No verified integration in this framework"
+    }
+  ],
+  "warnings": [
+    "environment.gfc: external-verified",
+    "gameplay.collect-extract: prototype"
+  ],
+  "agentAction": "Review choices with user; implement missing capabilities; verify license, runtime, composition, gameplay, screenshot and performance before release."
+}

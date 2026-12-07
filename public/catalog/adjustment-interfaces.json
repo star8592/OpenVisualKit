@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "standard": "JSON Schema + RFC 6902 JSON Patch",
+  "interfaces": [
+    {
+      "componentId": "sky.preetham",
+      "version": "0.1.0",
+      "group": "atmosphere",
+      "parameters": [
+        {
+          "id": "sunElevation",
+          "label": "太阳高度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 55,
+          "step": 1,
+          "unit": "°",
+          "default": 17,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "warmth",
+          "label": "光线暖度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 58,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "haze",
+          "label": "空气透视",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 34,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "environment.wave-water",
+      "version": "0.1.0",
+      "group": "water",
+      "parameters": [
+        {
+          "id": "waterHue",
+          "label": "海水蓝度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 58,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "waveAmplitude",
+          "label": "波浪幅度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 32,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "environment.island-terrain",
+      "version": "0.1.0",
+      "group": "terrain",
+      "parameters": [
+        {
+          "id": "terrainHeight",
+          "label": "山体高度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 55,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "terrainRuggedness",
+          "label": "地形起伏",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 48,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "environment.procedural-forest",
+      "version": "0.1.0",
+      "group": "vegetation",
+      "parameters": [
+        {
+          "id": "vegetationDensity",
+          "label": "植被密度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 54,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "treeScale",
+          "label": "树木大小",
+          "type": "number",
+          "minimum": 50,
+          "maximum": 160,
+          "step": 1,
+          "unit": "%",
+          "default": 100,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "gameplay.collect-extract",
+      "version": "0.1.0",
+      "group": "gameplay",
+      "parameters": [
+        {
+          "id": "playerSpeed",
+          "label": "角色速度",
+          "type": "number",
+          "minimum": 2,
+          "maximum": 12,
+          "step": 0.5,
+          "unit": "m/s",
+          "default": 6,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "crystalCount",
+          "label": "水晶数量",
+          "type": "number",
+          "minimum": 3,
+          "maximum": 12,
+          "step": 1,
+          "unit": "颗",
+          "default": 6,
+          "adjustableBy": "natural-language+json-patch"
+        },
+        {
+          "id": "characterScale",
+          "label": "角色比例",
+          "type": "number",
+          "minimum": 80,
+          "maximum": 180,
+          "step": 1,
+          "unit": "%",
+          "default": 138,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "clouds.distant-puffs",
+      "version": "0.1.0",
+      "group": "clouds",
+      "parameters": [
+        {
+          "id": "cloudDensity",
+          "label": "云层密度",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 38,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "lighting.island-daylight",
+      "version": "0.1.0",
+      "group": "lighting",
+      "parameters": [
+        {
+          "id": "lightingIntensity",
+          "label": "整体光照",
+          "type": "number",
+          "minimum": 50,
+          "maximum": 160,
+          "step": 1,
+          "unit": "%",
+          "default": 100,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "materials.coastal-surfaces",
+      "version": "0.1.0",
+      "group": "materials",
+      "parameters": [
+        {
+          "id": "materialRoughness",
+          "label": "表面粗糙度",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 78,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "feedback.crystal-collection",
+      "version": "0.1.0",
+      "group": "feedback",
+      "parameters": [
+        {
+          "id": "crystalGlow",
+          "label": "晶体发光",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 52,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    },
+    {
+      "componentId": "input.keyboard-camera",
+      "version": "0.1.0",
+      "group": "camera",
+      "parameters": [
+        {
+          "id": "cameraFollow",
+          "label": "镜头跟随",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 80,
+          "step": 1,
+          "unit": "%",
+          "default": 35,
+          "adjustableBy": "natural-language+json-patch"
+        }
+      ],
+      "patchFormat": "RFC6902",
+      "lifecycle": [
+        "create",
+        "apply",
+        "update",
+        "dispose"
+      ]
+    }
+  ]
+}

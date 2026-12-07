@@ -1,0 +1,56 @@
+
+> open-visual-kit@0.2.0 test
+> node --test test/sky.test.js test/agent.test.js
+
+TAP version 13
+# Subtest: unique IDs, source, license and explicit evidence status
+ok 1 - unique IDs, source, license and explicit evidence status
+  ---
+  duration_ms: 0.410166
+  type: 'test'
+  ...
+# Subtest: runtime isolation and capability gaps
+ok 2 - runtime isolation and capability gaps
+  ---
+  duration_ms: 0.663805
+  type: 'test'
+  ...
+# Subtest: pure rules: cannot win before target; collect once and win at exit
+ok 3 - pure rules: cannot win before target; collect once and win at exit
+  ---
+  duration_ms: 0.141804
+  type: 'test'
+  ...
+# Subtest: real MCP stdio handshake and four calls
+ok 4 - real MCP stdio handshake and four calls
+  ---
+  duration_ms: 103.642382
+  type: 'test'
+  ...
+# Subtest: unique catalog identifiers, pinned versions, license and source
+ok 5 - unique catalog identifiers, pinned versions, license and source
+  ---
+  duration_ms: 0.478985
+  type: 'test'
+  ...
+# Subtest: sun vector normalized, north and zenith
+ok 6 - sun vector normalized, north and zenith
+  ---
+  duration_ms: 0.113713
+  type: 'test'
+  ...
+# Subtest: unsupported sky rejects
+ok 7 - unsupported sky rejects
+  ---
+  duration_ms: 0.248484
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.500058

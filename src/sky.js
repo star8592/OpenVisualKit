@@ -1,5 +1,6 @@
 import { Vector3 } from 'three/webgpu';
 import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
+import { Sky as SkyShader } from 'three/addons/objects/Sky.js';
 import { Sky } from '@pmndrs/sky';
 
 export const skyCatalog = Object.freeze([
@@ -11,6 +12,13 @@ export function sunVector(elevation,azimuth) {
   return new Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
 }
 export async function createSky({renderer,scene,id='preetham',elevation=12,azimuth=155,clouds=.35}) {
+  if(id==='preetham' && renderer.backend?.isWebGLBackend) {
+    const mesh=new SkyShader();mesh.scale.setScalar(450000);
+    const u=mesh.material.uniforms;
+    u.turbidity.value=2.2;u.rayleigh.value=2.1;u.mieCoefficient.value=.004;u.mieDirectionalG.value=.82;
+    u.sunPosition.value.copy(sunVector(elevation,azimuth));scene.add(mesh);
+    return {setSun(e,a){u.sunPosition.value.copy(sunVector(e,a));},update(camera){mesh.position.copy(camera.position);},dispose(){scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}};
+  }
   if(id==='preetham') {
     const mesh=new SkyMesh();
     mesh.scale.setScalar(1000);
@@ -21,6 +29,7 @@ export async function createSky({renderer,scene,id='preetham',elevation=12,azimu
     return {setSun(e,a){mesh.sunPosition.value.copy(sunVector(e,a));},update(camera){mesh.position.copy(camera.position);},dispose(){scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}};
   }
   if(id==='hillaire') {
+    if(renderer.backend?.isWebGLBackend)throw new Error('Hillaire physical atmosphere requires a WebGPU backend');
     const sky=new Sky(renderer,{preset:'earth',enableAerialPerspective:false,exposure:40});
     sky.setSunDirection({elevation,azimuth}); sky.attach(scene,{environment:false});
     try{await sky.compileAsync();}catch(e){sky.detach();sky.dispose();throw e;}
