@@ -1,0 +1,26 @@
+{
+  "name": "open-visual-kit",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "test": "node --test test/sky.test.js",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:browser": "node test/browser-smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@pmndrs/sky": "0.6.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "vite": "8.4.1"
+  },
+  "private": true,
+  "type": "module"
+}
