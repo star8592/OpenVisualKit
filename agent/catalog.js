@@ -17,11 +17,16 @@ export function plan({genre='adventure',style='style.cinematic-coast',runtime='t
    if(selected.some(c=>c.capability===cap||c.provides?.includes(cap)))continue;
    const candidates=search({capability:cap,runtime});
    const order=[...(s.preferences[cap]??[]),...(s.preferences.environment??[])];
-   const chosen=order.map(id=>candidates.find(c=>c.id===id)).find(Boolean)??candidates.find(c=>c.kind==='bundle');
+   const chosen=order.map(id=>candidates.find(c=>c.id===id)).find(Boolean)??candidates.find(c=>c.kind==='bundle')??candidates[0];
    if(chosen)add(chosen);else missing.push({capability:cap,reason:candidates.length?'No style match':'No compatible implementation'});
  }
  if(f.rules)add(get(f.rules));else missing.push({capability:'gameplay',reason:'Design-only framework'});
- for(const cap of f.required)missing.push({capability:cap,reason:'No verified integration in this framework'});
+ for(const cap of f.required){
+   if(selected.some(c=>c.capability===cap||c.provides?.includes(cap)))continue;
+   const candidates=search({capability:cap,runtime});
+   const chosen=candidates.find(c=>c.kind!=='bundle')??candidates[0];
+   if(chosen)add(chosen);else missing.push({capability:cap,reason:'No compatible verified component'});
+ }
  for(const c of selected)if(c.state!=='production')warnings.push(c.id+': '+c.state);
- return {schemaVersion:1,status:'incomplete',runtime,genre:f.genre,style:s,framework:f,selected,missing,warnings,agentAction:'Review choices with user; implement missing capabilities; verify license, runtime, composition, gameplay, screenshot and performance before release.'};
+ return {schemaVersion:1,status:missing.length?'incomplete':warnings.length?'review-required':'ready',runtime,genre:f.genre,style:s,framework:f,selected,missing,warnings,agentAction:'Review choices with user; implement missing capabilities; verify license, runtime, composition, gameplay, screenshot and performance before release.'};
 }

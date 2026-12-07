@@ -1,0 +1,34 @@
+{
+  "id": "demo.island-atelier",
+  "version": "0.1.0",
+  "title": "Crystal Coast / 晶屿探险",
+  "genre": "adventure",
+  "framework": "framework.explore-collect-extract",
+  "description": "A small, genuinely playable 3D adventure assembled from reusable environment, character, collectible and interaction components.",
+  "renderer": "three-webgpu-renderer",
+  "backend": "webgpu-preferred-webgl2-fallback",
+  "styles": [
+    "style.cinematic-coast",
+    "style.soft-illustrated",
+    "style.ink-fantasy"
+  ],
+  "components": [
+    "sky.preetham",
+    "clouds.distant-puffs",
+    "environment.island-terrain",
+    "environment.wave-water",
+    "environment.procedural-forest",
+    "lighting.island-daylight",
+    "materials.coastal-surfaces",
+    "character.explorer",
+    "input.keyboard-camera",
+    "feedback.crystal-collection",
+    "gameplay.collect-extract"
+  ],
+  "controls": [
+    "WASD",
+    "Arrow keys",
+    "Touch controls"
+  ],
+  "objective": "Collect the crystals and return to the lighthouse."
+}

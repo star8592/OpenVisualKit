@@ -1,17 +1,461 @@
 {
   "schemaVersion": 1,
   "components": [
-    {"id":"sky.preetham","kind":"visual","capability":"sky","tags":["natural","outdoor","daylight"],"state":"experimental","runtime":"three-webgpu-renderer","verifiedBackends":["webgl2-software"],"entry":"src/sky.js#createSky","options":{"id":"preetham"},"license":"MIT","source":"https://github.com/mrdoob/three.js","version":"0.187.0","evidence":"evidence/preetham.png"},
-    {"id":"sky.hillaire","kind":"visual","capability":"sky","tags":["natural","outdoor","cinematic"],"state":"experimental","runtime":"three-webgpu-renderer","verifiedBackends":["webgl2-software"],"entry":"src/sky.js#createSky","options":{"id":"hillaire"},"license":"MIT","source":"https://github.com/pmndrs/sky","version":"0.6.0","evidence":"evidence/hillaire.png"},
-    {"id":"environment.gfc","kind":"bundle","capability":"environment","provides":["sky","terrain","water","clouds"],"tags":["natural","outdoor","cinematic"],"state":"external-verified","runtime":"gfc-webgl2","verifiedBackends":["webgl2"],"entry":"src/index.js#createEnvironment","options":{"terrain":"finite","water":"volumetric","clouds":"legacy","sky":"clear","seed":1337},"license":"MIT","source":"https://github.com/star8592/gamefoundry-components","version":"82456d8286cd4343f08f5f9261161a0b072517d6","evidence":"https://github.com/star8592/gamefoundry-components/blob/82456d8286cd4343f08f5f9261161a0b072517d6/evidence/browser-review.json","note":"Upstream browser evidence only. Separate runtime and Three.js version. Not yet integrated into OpenVisualKit."},
-    {"id":"gameplay.collect-extract","kind":"gameplay","capability":"adventure","tags":["exploration","collection","adventure"],"state":"prototype","runtime":"pure-js","verifiedBackends":[],"entry":"src/gameplay/collect-extract.js","license":"MIT","source":"original OpenVisualKit prototype","version":"1.0.0","note":"Deterministic rules core, not a complete game or an extracted commercial-game implementation."}
+    {
+      "id": "sky.preetham",
+      "kind": "visual",
+      "capability": "sky",
+      "tags": [
+        "natural",
+        "outdoor",
+        "daylight"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/sky.js#createSky",
+      "options": {
+        "id": "preetham"
+      },
+      "license": "MIT",
+      "source": "https://github.com/mrdoob/three.js",
+      "version": "0.187.0",
+      "evidence": "evidence/preetham.png",
+      "adjustmentInterface": "atmosphere"
+    },
+    {
+      "id": "sky.hillaire",
+      "kind": "visual",
+      "capability": "sky",
+      "tags": [
+        "natural",
+        "outdoor",
+        "cinematic"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [],
+      "entry": "src/sky.js#createSky",
+      "options": {
+        "id": "hillaire"
+      },
+      "license": "MIT",
+      "source": "https://github.com/pmndrs/sky",
+      "version": "0.6.0",
+      "evidence": "evidence/hillaire.png",
+      "requires": [
+        "webgpu-compatible-renderer"
+      ],
+      "note": "WebGPU-oriented physical atmosphere; native backend verification pending."
+    },
+    {
+      "id": "environment.gfc",
+      "kind": "bundle",
+      "capability": "environment",
+      "provides": [
+        "sky",
+        "terrain",
+        "water",
+        "clouds"
+      ],
+      "tags": [
+        "natural",
+        "outdoor",
+        "cinematic"
+      ],
+      "state": "external-verified",
+      "runtime": "gfc-webgl2",
+      "verifiedBackends": [
+        "webgl2"
+      ],
+      "entry": "src/index.js#createEnvironment",
+      "options": {
+        "terrain": "finite",
+        "water": "volumetric",
+        "clouds": "legacy",
+        "sky": "clear",
+        "seed": 1337
+      },
+      "license": "MIT",
+      "source": "https://github.com/star8592/gamefoundry-components",
+      "version": "82456d8286cd4343f08f5f9261161a0b072517d6",
+      "evidence": "https://github.com/star8592/gamefoundry-components/blob/82456d8286cd4343f08f5f9261161a0b072517d6/evidence/browser-review.json",
+      "note": "Upstream browser evidence only. Separate runtime and Three.js version. Not yet integrated into OpenVisualKit."
+    },
+    {
+      "id": "gameplay.collect-extract",
+      "kind": "gameplay",
+      "capability": "adventure",
+      "tags": [
+        "exploration",
+        "collection",
+        "adventure"
+      ],
+      "state": "prototype",
+      "runtime": "pure-js",
+      "verifiedBackends": [],
+      "entry": "src/gameplay/collect-extract.js",
+      "license": "MIT",
+      "source": "original OpenVisualKit prototype",
+      "version": "1.0.0",
+      "note": "Deterministic rules core, not a complete game or an extracted commercial-game implementation.",
+      "adjustmentInterface": "gameplay",
+      "provides": [
+        "objective"
+      ]
+    },
+    {
+      "id": "environment.island-terrain",
+      "kind": "visual",
+      "capability": "terrain",
+      "tags": [
+        "island",
+        "natural",
+        "procedural"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#makeIsland",
+      "adjustmentInterface": "terrain",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "environment.wave-water",
+      "kind": "visual",
+      "capability": "water",
+      "tags": [
+        "ocean",
+        "coast",
+        "procedural"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#water",
+      "adjustmentInterface": "water",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "environment.procedural-forest",
+      "kind": "visual",
+      "capability": "vegetation",
+      "tags": [
+        "forest",
+        "island",
+        "procedural"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#buildForest",
+      "adjustmentInterface": "vegetation",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "character.explorer",
+      "kind": "character",
+      "capability": "player-character",
+      "tags": [
+        "adventure",
+        "explorer",
+        "stylized"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#makePlayer",
+      "adjustmentInterface": "gameplay",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "clouds.distant-puffs",
+      "kind": "visual",
+      "capability": "clouds",
+      "tags": [
+        "clouds",
+        "atmosphere",
+        "stylized"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#makeDistantWorld",
+      "adjustmentInterface": "clouds",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "lighting.island-daylight",
+      "kind": "visual",
+      "capability": "lighting",
+      "tags": [
+        "daylight",
+        "sun",
+        "environment"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#sun",
+      "adjustmentInterface": "lighting",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "materials.coastal-surfaces",
+      "kind": "visual",
+      "capability": "materials",
+      "tags": [
+        "water",
+        "terrain",
+        "stylized"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#materials",
+      "adjustmentInterface": "materials",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "feedback.crystal-collection",
+      "kind": "feedback",
+      "capability": "feedback",
+      "tags": [
+        "collectible",
+        "emissive",
+        "hud"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio.js#showProgress",
+      "adjustmentInterface": "feedback",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/03-language-adjusted.png"
+    },
+    {
+      "id": "input.keyboard-camera",
+      "kind": "input",
+      "capability": "input",
+      "tags": [
+        "keyboard",
+        "camera",
+        "movement"
+      ],
+      "state": "experimental",
+      "runtime": "three-webgpu-renderer",
+      "verifiedBackends": [
+        "webgl2-software"
+      ],
+      "entry": "src/studio-scene.js#frame",
+      "adjustmentInterface": "camera",
+      "license": "MIT",
+      "source": "original OpenVisualKit",
+      "version": "0.1.0",
+      "evidence": "evidence/demo/studio-smoke.json"
+    }
   ],
-  "styles":[
-    {"id":"style.cinematic-coast","name":"Cinematic coast / 电影感海岸","tags":["natural","cinematic","outdoor"],"state":"recipe-draft","palette":["#355d6d","#789b9a","#e3cba0","#e6e9df"],"intent":"Warm low-angle sun, atmospheric depth, restrained natural materials","requirements":["sky","terrain","water","clouds","lighting","materials"],"preferences":{"sky":["sky.hillaire","sky.preetham"],"environment":["environment.gfc"]},"constraints":["Coherent sun direction and color temperature","Avoid mixing incompatible renderer runtimes"]},
-    {"id":"style.soft-illustrated","name":"Soft illustrated / 柔和绘本","tags":["stylized","outdoor","illustrated"],"state":"recipe-draft","palette":["#82a9af","#9ab481","#efd6a0","#e7ddd1"],"intent":"Soft silhouettes, readable shapes, restrained palette, diffuse light","requirements":["sky","terrain","lighting","materials"],"preferences":{"sky":["sky.preetham"]},"constraints":["Readable silhouettes before texture detail","No claim of an implemented illustrated shader"]}
+  "styles": [
+    {
+      "id": "style.cinematic-coast",
+      "name": "Cinematic coast / 电影感海岸",
+      "tags": [
+        "natural",
+        "cinematic",
+        "outdoor"
+      ],
+      "state": "recipe-draft",
+      "palette": [
+        "#355d6d",
+        "#789b9a",
+        "#e3cba0",
+        "#e6e9df"
+      ],
+      "intent": "Warm low-angle sun, atmospheric depth, restrained natural materials",
+      "requirements": [
+        "sky",
+        "terrain",
+        "water",
+        "clouds",
+        "lighting",
+        "materials",
+        "vegetation"
+      ],
+      "preferences": {
+        "sky": [
+          "sky.preetham",
+          "sky.hillaire"
+        ],
+        "environment": [
+          "environment.gfc"
+        ]
+      },
+      "constraints": [
+        "Coherent sun direction and color temperature",
+        "Avoid mixing incompatible renderer runtimes"
+      ]
+    },
+    {
+      "id": "style.soft-illustrated",
+      "name": "Soft illustrated / 柔和绘本",
+      "tags": [
+        "stylized",
+        "outdoor",
+        "illustrated"
+      ],
+      "state": "recipe-draft",
+      "palette": [
+        "#82a9af",
+        "#9ab481",
+        "#efd6a0",
+        "#e7ddd1"
+      ],
+      "intent": "Soft silhouettes, readable shapes, restrained palette, diffuse light",
+      "requirements": [
+        "sky",
+        "terrain",
+        "lighting",
+        "materials",
+        "clouds",
+        "vegetation"
+      ],
+      "preferences": {
+        "sky": [
+          "sky.preetham",
+          "sky.hillaire"
+        ]
+      },
+      "constraints": [
+        "Readable silhouettes before texture detail",
+        "No claim of an implemented illustrated shader"
+      ]
+    },
+    {
+      "id": "style.ink-fantasy",
+      "name": "Eastern ink fantasy / 东方水墨幻想",
+      "tags": [
+        "stylized",
+        "eastern",
+        "fantasy"
+      ],
+      "state": "recipe-draft",
+      "palette": [
+        "#536f77",
+        "#71877a",
+        "#d9bd86"
+      ],
+      "intent": "Ink-wash mountain silhouettes, layered mist, restrained mineral colors",
+      "requirements": [
+        "sky",
+        "terrain",
+        "water",
+        "vegetation",
+        "lighting",
+        "materials",
+        "clouds"
+      ],
+      "preferences": {
+        "sky": [
+          "sky.preetham",
+          "sky.hillaire"
+        ]
+      },
+      "constraints": [
+        "Use layered depth and negative space",
+        "This is a recipe draft, not a completed shader"
+      ]
+    }
   ],
-  "frameworks":[
-    {"id":"framework.explore-collect-extract","genre":"adventure","name":"Explore, collect, extract / 探索收集撤离","state":"prototype","coreLoop":["explore","collect","extract"],"rules":"gameplay.collect-extract","required":["input","player","objective","feedback"],"optional":["combat","progression","inventory"]},
-    {"id":"framework.arena-duel","genre":"duel","name":"Arena duel / 竞技对战","state":"design-only","coreLoop":["position","attack","defend","recover","win"],"rules":null,"required":["input","combat","hit-feedback","opponent","round-state"],"optional":["matchmaking","replay"]}
+  "frameworks": [
+    {
+      "id": "framework.explore-collect-extract",
+      "genre": "adventure",
+      "name": "Explore, collect, extract / 探索收集撤离",
+      "state": "prototype",
+      "coreLoop": [
+        "explore",
+        "collect",
+        "extract"
+      ],
+      "rules": "gameplay.collect-extract",
+      "required": [
+        "input",
+        "player-character",
+        "objective",
+        "feedback"
+      ],
+      "optional": [
+        "combat",
+        "progression",
+        "inventory",
+        "save-system"
+      ]
+    },
+    {
+      "id": "framework.arena-duel",
+      "genre": "duel",
+      "name": "Arena duel / 竞技对战",
+      "state": "design-only",
+      "coreLoop": [
+        "position",
+        "attack",
+        "defend",
+        "recover",
+        "win"
+      ],
+      "rules": null,
+      "required": [
+        "input",
+        "combat",
+        "hit-feedback",
+        "opponent",
+        "round-state"
+      ],
+      "optional": [
+        "matchmaking",
+        "replay"
+      ]
+    }
   ]
 }

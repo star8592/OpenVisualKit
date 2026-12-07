@@ -1,18 +1,29 @@
 {
   "name": "open-visual-kit",
-  "version": "0.2.0",
-  "description": "",
+  "version": "0.3.0",
+  "description": "An open, AI-native supply of adjustable game capabilities: humans choose and tune, agents assemble and deliver.",
   "main": "index.js",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --base=./",
-    "test": "node --test test/sky.test.js test/agent.test.js",
+    "test": "node --test test/*.test.js",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "node test/browser-smoke.mjs",
     "agent": "node agent/cli.mjs",
-    "mcp": "node agent/mcp.mjs"
+    "mcp": "node agent/mcp.mjs",
+    "test:studio": "node test/studio-smoke.mjs",
+    "demo:video": "node scripts/record-demo.mjs",
+    "catalog:export": "node scripts/export-catalog.mjs",
+    "prebuild": "npm run catalog:export"
   },
-  "keywords": [],
+  "keywords": [
+    "ai-game-development",
+    "mcp",
+    "threejs",
+    "webgpu",
+    "game-components",
+    "game-assembly"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
